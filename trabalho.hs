@@ -1,4 +1,5 @@
 import FuncoesTrabalho
+import qualified Data.Map as Map
 
 main :: IO()
 main = do
@@ -17,11 +18,13 @@ main = do
     let mapaC1 = criaMapa lsC1 lsRes
     let mapaC2 = criaMapa lsC2 lsRes
 
+    let m = comparaFrequencia mapaC1 mapaC2
+    let totalf1 = sum (Map.elems mapaC1)
+    let indiceFinal = m/fromIntegral totalf1 :: Float
+
+    let listaOrdenadaC1 = ordenaFrequencias mapaC1
+
     putStrLn "Relátorio final:"
-    putStrLn  c1Sep
-    putStrLn  c2Sep
-    print lsC1
-    print lsC2
-    print lsRes
-    print mapaC1
-    print mapaC2
+    mapM_ imprimeLista listaOrdenadaC1
+    putStrLn ("Pontuacao M: " ++ show m)
+    
