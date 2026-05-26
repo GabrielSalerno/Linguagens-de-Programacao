@@ -44,4 +44,4 @@ comparaTuplas (p1, f1) (p2, f2) =
         outraOrdem -> outraOrdem
 
 imprimeLista :: (String, Int) -> IO ()
-imprimeLista (palavra, freq) = putStrLn (palavra ++ ": " ++ show freq)
+imprimeLista (palavra, frequencia) = putStrLn (palavra ++ ": " ++ show frequencia)
