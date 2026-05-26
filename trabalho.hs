@@ -3,10 +3,22 @@ import qualified Data.Map as Map
 
 main :: IO()
 main = do
-    c1 <- readFile "c1.py"
-    c2 <- readFile "c2.py"
-    sep <- readFile "sep.txt"
-    res <- readFile "res.txt"
+    putStrLn "Digite o nome do primeiro arquivo de código:"
+    arqC1 <- getLine
+    
+    putStrLn "Digite o nome do segundo arquivo de código:"
+    arqC2 <- getLine
+
+    putStrLn "Digite o nome do arquivo de separadores:"
+    arqSep <- getLine
+    
+    putStrLn "Digite o nome do arquivo de palavras reservadas:"
+    arqRes <- getLine
+
+    c1 <- readFile arqC1
+    c2 <- readFile arqC2
+    sep <- readFile arqSep
+    res <- readFile arqRes
 
     let c1Sep = removeSeparaveis c1 sep
     let c2Sep = removeSeparaveis c2 sep
@@ -26,5 +38,5 @@ main = do
 
     putStrLn "Relátorio final:"
     mapM_ imprimeLista listaOrdenadaC1
-    putStrLn ("Pontuacao M: " ++ show m)
+    putStrLn ("Pontuacao M: " ++ show indiceFinal)
     
